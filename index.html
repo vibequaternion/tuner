@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="meta.title"></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" data-i18n-content="meta.description" content="">
+  <meta name="theme-color" content="#0c2022">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-state="intro" data-tone="idle">
+  <header class="bar">
+    <label class="tuning">
+      <span class="tuning-label" data-i18n="tuning.label"></span>
+      <select id="tuning"></select>
+    </label>
+    <div class="language" id="language" role="group" data-i18n-label="language.switch"></div>
+  </header>
+
+  <main class="stage">
+    <section class="message" id="message">
+      <h1 id="message-title"></h1>
+      <p id="message-text"></p>
+    </section>
+
+    <section class="readout">
+      <div class="figures">
+        <p class="side source">
+          <span id="string"></span>
+          <span id="freq"></span>
+        </p>
+        <p class="note"><span id="note"></span><sub id="octave"></sub></p>
+        <p class="side deviation">
+          <span id="cents"></span>
+          <span id="cents-unit"></span>
+        </p>
+      </div>
+      <p class="direction"><span id="direction"></span><svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></p>
+    </section>
+
+    <div class="scope"><canvas id="graph" aria-hidden="true"></canvas></div>
+
+    <section class="start">
+      <button id="start" type="button"></button>
+      <p data-i18n="intro.privacy" id="privacy"></p>
+    </section>
+
+    <section class="deck">
+      <div class="head">
+        <canvas id="strings" aria-hidden="true"></canvas>
+        <div class="pegs" id="pegs" role="group" data-i18n-label="strings.label"></div>
+        <ol class="scale" id="scale" aria-hidden="true"></ol>
+      </div>
+      <div class="foot">
+        <p class="hint"><span id="hint"></span> <button id="clear" type="button" data-i18n="strings.clear" hidden></button></p>
+        <div class="a4" role="group" data-i18n-label="a4.label">
+          <button id="a4-lower" type="button" data-i18n-label="a4.lower">−</button>
+          <output id="a4"></output>
+          <button id="a4-raise" type="button" data-i18n-label="a4.raise">+</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="celebration" id="celebration" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <div class="celebration-text">
+      <h2 data-i18n="celebration.title"></h2>
+      <p data-i18n="celebration.text"></p>
+    </div>
+    <button id="celebration-close" type="button" data-i18n-label="celebration.close"></button>
+  </div>
+
+  <div class="announcer" id="announcer" role="status"></div>
+</body>
+</html>
